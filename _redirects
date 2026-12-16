@@ -2,6 +2,16 @@
 /index.html / 301
 /index / 301
 
+/about /about-us/ 301
+/about/ /about-us/ 301
+/help /help-center/ 301
+/help/ /help-center/ 301
+/terms /terms-conditions/ 301
+/terms/ /terms-conditions/ 301
+/sports /sports-betting/ 301
+/sports/ /sports-betting/ 301
+/promotions /bonus/ 301
+/promotions/ /bonus/ 301
 /slots /slots/ 301
 /live-casino /live-casino/ 301
 /sports-betting /sports-betting/ 301
@@ -25,3 +35,4 @@
 /privacy-policy/index.html /privacy-policy/ 301
 /editorial-policy/index.html /editorial-policy/ 301
 /sitemap/index.html /sitemap/ 301
+/payments/index.html /payments/ 301

@@ -272,9 +272,7 @@
             }));
         }
 
-        var blogGuidesPlaceholder = document.getElementById('partial-blog-guides');
-        if (blogGuidesPlaceholder) {
-            var pageKey = document.body.getAttribute('data-page') || '';
+        function inferBlogGuidesFile(pageKey, slug) {
             var guidesFile = 'partials/blog-guides-hub.html';
             if (pageKey === 'slots') {
                 guidesFile = 'partials/blog-guides-slots.html';
@@ -282,7 +280,42 @@
                 guidesFile = 'partials/blog-guides-live-casino.html';
             } else if (pageKey === 'sports-betting') {
                 guidesFile = 'partials/blog-guides-sports.html';
+            } else if (pageKey === 'blog') {
+                var topic = document.body.getAttribute('data-blog-topic') || '';
+                if (topic === 'slots') {
+                    guidesFile = 'partials/blog-guides-slots.html';
+                } else if (topic === 'live-casino') {
+                    guidesFile = 'partials/blog-guides-live-casino.html';
+                } else if (topic === 'sports-betting') {
+                    guidesFile = 'partials/blog-guides-sports.html';
+                } else if (slug) {
+                    if (/slot|rtp|megaways|jackpot|mahjong|bandito|neko|pokies|reels|volatil|wild-|pg-soft|fish-shoot/.test(slug)) {
+                        guidesFile = 'partials/blog-guides-slots.html';
+                    } else if (/live|baccarat|roulette|dragon-tiger|teen|andar|crash-game|dealer/.test(slug)) {
+                        guidesFile = 'partials/blog-guides-live-casino.html';
+                    } else if (/betting|football|world-cup|sports|esports|nba|handicap|parlay|soccero|nrl|cricket/.test(slug)) {
+                        guidesFile = 'partials/blog-guides-sports.html';
+                    } else if (document.getElementById('partial-blog-guides-compact')) {
+                        guidesFile = 'partials/blog-guides-compact.html';
+                    }
+                }
             }
+            return guidesFile;
+        }
+
+        var blogGuidesPlaceholder = document.getElementById('partial-blog-guides');
+        var blogGuidesCompact = document.getElementById('partial-blog-guides-compact');
+        var pageKey = document.body.getAttribute('data-page') || '';
+        var blogSlug = document.body.getAttribute('data-blog-slug') || '';
+
+        if (blogGuidesCompact) {
+            promises.push(fetch(base + 'partials/blog-guides-compact.html').then(function (r) { return r.text(); }).then(function (html) {
+                blogGuidesCompact.outerHTML = html;
+            }));
+        }
+
+        if (blogGuidesPlaceholder) {
+            var guidesFile = inferBlogGuidesFile(pageKey, blogSlug);
             promises.push(fetch(base + guidesFile).then(function (r) { return r.text(); }).then(function (html) {
                 blogGuidesPlaceholder.outerHTML = html;
             }));
@@ -292,6 +325,13 @@
         if (relatedLinksPlaceholder) {
             promises.push(fetch(base + 'partials/related-links.html').then(function (r) { return r.text(); }).then(function (html) {
                 relatedLinksPlaceholder.outerHTML = html;
+            }));
+        }
+
+        var eeatPlaceholder = document.getElementById('partial-eeat-sources');
+        if (eeatPlaceholder) {
+            promises.push(fetch(base + 'partials/eeat-sources.html').then(function (r) { return r.text(); }).then(function (html) {
+                eeatPlaceholder.outerHTML = html;
             }));
         }
 

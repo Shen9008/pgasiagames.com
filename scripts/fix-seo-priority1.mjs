@@ -19,10 +19,10 @@ function walk(dir, out = []) {
 }
 
 function fixMailto(html) {
-  const re = /<a href="mailto:sparta4444@protonmail\.com">sparta4444@protonmail\.com<\/a>/g;
+  const re = /<a href="mailto:editorial@pgasiagames\.com">editorial@pgasiagames\.com<\/a>/g;
   return html.replace(
     re,
-    '<!--email_off--><a href="mailto:sparta4444@protonmail.com">sparta4444@protonmail.com</a><!--/email_off-->'
+    '<!--email_off--><a href="mailto:editorial@pgasiagames.com">editorial@pgasiagames.com</a><!--/email_off-->'
   );
 }
 

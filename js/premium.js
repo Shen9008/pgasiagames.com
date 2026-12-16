@@ -81,9 +81,13 @@
         var form = document.getElementById('premium-contact-form');
         if (!form) return;
 
+        var action = (form.getAttribute('action') || '').trim();
+        if (action && action !== '#' && action.indexOf('mailto:') !== 0) {
+            return;
+        }
         form.addEventListener('submit', function (e) {
             e.preventDefault();
-            var email = 'sparta4444@protonmail.com';
+            var email = 'editorial@pgasiagames.com';
             var name = (form.querySelector('[name="name"]') || {}).value || '';
             var userEmail = (form.querySelector('[name="email"]') || {}).value || '';
             var message = (form.querySelector('[name="message"]') || {}).value || '';
