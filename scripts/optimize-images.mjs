@@ -38,6 +38,22 @@ const jobs = [
     { rel: "heroes/sports-1920.webp", width: 1920, height: 640, quality: 82 },
     { rel: "heroes/sports-1200.webp", width: 1200, height: 400, quality: 82 },
   ]},
+  { src: "Hero Banners/Payments.jpg", outs: [
+    { rel: "heroes/payments-1920.webp", width: 1920, height: 640, quality: 82 },
+    { rel: "heroes/payments-1200.webp", width: 1200, height: 400, quality: 82 },
+  ]},
+  { src: "Hero Banners/Sitemap.jpg", outs: [
+    { rel: "heroes/sitemap-1920.webp", width: 1920, height: 640, quality: 82 },
+    { rel: "heroes/sitemap-1200.webp", width: 1200, height: 400, quality: 82 },
+  ]},
+  { src: "Hero Banners/Blog.jpg", outs: [
+    { rel: "heroes/blog-1920.webp", width: 1920, height: 640, quality: 82 },
+    { rel: "heroes/blog-1200.webp", width: 1200, height: 400, quality: 82 },
+  ]},
+  { src: "Hero Banners/Privacy.jpg", outs: [
+    { rel: "heroes/privacy-1920.webp", width: 1920, height: 640, quality: 82 },
+    { rel: "heroes/privacy-1200.webp", width: 1200, height: 400, quality: 82 },
+  ]},
   { src: "Home/Chase Life-Changing Jackpots/Mega Moolah.jpg", outs: [
     { rel: "jackpots/mega-moolah-600.webp", width: 600, height: 400, quality: 80 },
     { rel: "jackpots/mega-moolah-1200.webp", width: 1200, height: 800, quality: 80 },

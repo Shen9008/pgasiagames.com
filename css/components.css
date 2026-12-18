@@ -1970,6 +1970,16 @@
     object-position: right 22%;
 }
 
+.page-hero--payments .page-hero__bg img,
+.page-hero--blog .page-hero__bg img {
+    object-position: right 28%;
+}
+
+.page-hero--sitemap .page-hero__bg img,
+.page-hero--privacy .page-hero__bg img {
+    object-position: right center;
+}
+
 @media (min-width: 768px) {
     .page-hero {
         min-height: clamp(15rem, 26vw, 20rem);
